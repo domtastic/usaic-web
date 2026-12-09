@@ -96,9 +96,6 @@
 .member { background: var(--navy); color: var(--white); border-color: var(--navy); }
 .member .who, .member .per { color: var(--mist); }
 .save { display: inline-block; margin-top: 16px; background: var(--red); color: var(--white); font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: 16px; padding: 6px 12px; }
-.regNote { margin-top: 18px; border-left: 3px solid var(--red); padding: 4px 0 4px 14px; color: var(--muted); font-size: 15px; }
-.regNote a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.regNote a:hover { color: var(--red); }
 .join { margin-top: 28px; display: grid; gap: 16px; align-items: center; background: var(--white); border: 2px solid var(--navy); padding: 24px; }
 .join h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1; }
 .join p { color: var(--muted); font-size: 15px; margin-top: 6px; }

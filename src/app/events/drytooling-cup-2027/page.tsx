@@ -170,10 +170,6 @@ export default function DrytoolingCupPage() {
               <p className={s.per}>per event</p>
             </div>
           </div>
-          <p className={s.regNote}>
-            {SERIES.registrationNote} All competitors should read the{' '}
-            <Link href={SERIES.codeOfConductPath}>USAIC Code of Conduct</Link>.
-          </p>
           <div className={s.join}>
             <div>
               <h3>Not a member yet?</h3>

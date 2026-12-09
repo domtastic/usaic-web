@@ -13,13 +13,11 @@ export const SERIES = {
   // "Members save $X" message updates on its own.
   memberPrice: 64,
   nonMemberPrice: 89,
-  registrationNote: 'Registration is open through the day of each event.',
 
   about:
     'The USAIC North American Drytooling Cup Series brings three competitions together as one 2027 national series. It starts in Longmont, Colorado on January 9, stops in Halfmoon, New York on February 6, and finishes with the Series Final in Millcreek, Utah on March 13.',
 
   membershipUrl: 'https://www.zeffy.com/en-US/ticketing/2026-2027-usa-ice-climbing-membership',
-  codeOfConductPath: '/about/rules-policies/code-of-conduct',
   contactPath: '/contact',
 
   // Each stop's Register button opens its Zeffy page in a new tab.
