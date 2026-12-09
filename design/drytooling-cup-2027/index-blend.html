@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drytooling Cup Series — Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Brand font is Komo A; Barlow Condensed stands in until a web font is available -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1E2954;
+    --navy-deep: #151E40;
+    --red: #C1183E;
+    --red-dark: #A0122F;
+    --white: #FFFFFF;
+    --mist: #B4BCD6;
+    --ink: #1E2954;
+    --paper: #F4F6FB;
+    --line: #DDE2EF;
+    --muted: #4A5578;
+    --display: 'Barlow Condensed', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--body); color: var(--ink); background: var(--white); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--white); outline-offset: 3px; box-shadow: 0 0 0 6px var(--navy); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .display { font-family: var(--display); text-transform: uppercase; font-weight: 800; letter-spacing: .01em; line-height: .92; }
+  .eyebrow { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .18em; font-size: 15px; }
+
+  /* Mockup note (not part of the real page) */
+  .note { background: #FFF6D6; color: #5B4500; font-size: 13px; padding: 10px 20px; text-align: center; border-bottom: 1px solid #EBD98F; }
+
+  /* Simplified site header, for context */
+  .site-top { background: var(--navy-deep); color: var(--mist); font-size: 11px; padding: 8px 0; }
+  .site-nav { background: var(--white); border-bottom: 1px solid var(--line); }
+  .site-nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .site-nav img { height: 46px; display: block; }
+  .site-nav .links { display: none; gap: 28px; font-family: var(--display); font-weight: 600; text-transform: uppercase; font-size: 15px; letter-spacing: .04em; }
+  .site-nav .donate { background: var(--red); color: var(--white); font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: 14px; padding: 8px 14px; border-radius: 4px; text-decoration: none; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; font-family: var(--display); font-weight: 700; font-size: 19px; text-transform: uppercase; letter-spacing: .06em; text-decoration: none; border-radius: 3px; border: 0; cursor: pointer; transition: background .15s, transform .15s; }
+  .btn-red { background: var(--red); color: var(--white); }
+  .btn-red:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); }
+  .btn-ghost:hover { background: var(--navy); color: var(--white); }
+  .btn[disabled] { background: #E6E9F2; color: #5C6687; cursor: not-allowed; transform: none; }
+  .arrow { font-size: 1.1em; line-height: 1; }
+
+  /* Placeholder marker */
+  .ph { display: inline-block; font-family: ui-monospace, Menlo, monospace; font-size: .82em; font-weight: 600; background: #FFF1B8; color: #5B4500; border: 1.5px dashed #C9A100; padding: 1px 7px; border-radius: 3px; text-transform: none; letter-spacing: 0; }
+
+  /* HERO — Canva layout: text left on navy, photo right fading into navy */
+  .hero { position: relative; background: var(--navy); color: var(--white); overflow: hidden; isolation: isolate; }
+  .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 72%; z-index: -3; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(30,41,84,.55) 0%, rgba(30,41,84,.88) 45%, var(--navy) 80%); }
+  /* Red wedge — echoes the split in the USAIC badge */
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--red); clip-path: polygon(0 82%, 0 100%, 26% 100%); }
+  .hero .wrap { padding-top: 56px; padding-bottom: 96px; }
+  .hero .eyebrow { color: var(--mist); display: flex; align-items: center; gap: 12px; }
+  .hero .eyebrow::before { content: ""; width: 34px; height: 3px; background: var(--red); }
+  .hero h1 { font-size: clamp(48px, 12vw, 104px); margin: 16px 0 24px; }
+  .hero h1 .usaic { display: block; font-size: .36em; letter-spacing: .14em; color: var(--mist); margin-bottom: .25em; }
+  .hero h1 .hl { display: inline; background: var(--red); color: var(--white); padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.08; }
+  .hero .tag { font-size: clamp(18px, 4.6vw, 22px); max-width: 34ch; color: #E3E7F3; margin-bottom: 34px; }
+  .hero .stops-strip { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 40px; font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 15px; color: var(--mist); }
+  .hero .stops-strip b { color: var(--white); font-weight: 800; }
+  .hero .credit { position: absolute; right: 14px; bottom: 10px; font-size: 11px; color: rgba(255,255,255,.7); }
+
+  /* SECTION HEADS */
+  section { scroll-margin-top: 20px; }
+  .sec { padding: 72px 0; }
+  .sec-head { margin-bottom: 36px; }
+  .sec-head .eyebrow { color: var(--red); }
+  .sec-head h2 { font-size: clamp(40px, 10vw, 64px); margin-top: 8px; }
+
+  /* CALENDAR */
+  .stops { display: grid; gap: 18px; }
+  .stop { position: relative; background: var(--white); border: 1px solid var(--line); border-left: 6px solid var(--navy); padding: 24px 22px 22px; display: grid; gap: 16px; }
+  .stop .num { font-family: var(--display); font-weight: 800; font-size: 84px; line-height: .8; color: var(--navy); opacity: .1; position: absolute; right: 16px; top: 14px; }
+  .stop .label { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .16em; font-size: 15px; color: var(--muted); }
+  .stop .date { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 34px; line-height: 1; }
+  .stop .date small { display: block; font-size: 17px; letter-spacing: .12em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  .stop .venue { font-weight: 600; font-size: 17px; }
+  .stop .city { color: var(--muted); font-size: 15px; }
+  .stop .btn { width: 100%; }
+  .stop.final { background: var(--navy); color: var(--white); border-color: var(--navy); border-left-color: var(--red); }
+  .stop.final .num { color: var(--white); opacity: .12; top: 48px; }
+  .stop.final .label, .stop.final .city, .stop.final .date small { color: var(--mist); }
+  .stop.final .flag { position: absolute; top: -1px; right: -1px; background: var(--red); color: var(--white); font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .14em; font-size: 14px; padding: 7px 12px; }
+  .stop.final .btn[disabled] { background: rgba(255,255,255,.1); color: var(--mist); }
+
+  /* PRICING */
+  .pricing { background: var(--paper); }
+  .prices { display: grid; gap: 16px; }
+  .price { background: var(--white); border: 1px solid var(--line); padding: 26px 24px; }
+  .price .who { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 16px; color: var(--muted); }
+  .price .amt { font-family: var(--display); font-weight: 800; font-size: 76px; line-height: 1; margin: 6px 0 2px; }
+  .price .amt sup { font-size: .45em; vertical-align: .9em; margin-right: 2px; }
+  .price .per { color: var(--muted); font-size: 15px; }
+  .price.member { background: var(--navy); color: var(--white); border-color: var(--navy); position: relative; }
+  .price.member .who, .price.member .per { color: var(--mist); }
+  .save { display: inline-block; margin-top: 16px; background: var(--red); color: var(--white); font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: 16px; padding: 6px 12px; }
+  .late { margin-top: 18px; border-left: 3px solid var(--red); padding: 4px 0 4px 14px; color: var(--muted); font-size: 15px; }
+  .join { margin-top: 28px; display: grid; gap: 16px; align-items: center; background: var(--white); border: 2px solid var(--navy); padding: 24px; }
+  .join h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1; }
+  .join p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+  /* ABOUT */
+  .about p { font-size: 18px; max-width: 62ch; color: #2B3560; }
+  .about p + p { margin-top: 16px; }
+  .about .unknowns { margin-top: 28px; display: grid; gap: 10px; }
+  .about .unknowns div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 10px; }
+  .about .unknowns dt { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; color: var(--muted); }
+
+  /* CONTACT */
+  .contact { background: var(--red); color: var(--white); padding: 44px 0; }
+  .contact .wrap { display: grid; gap: 18px; align-items: center; }
+  .contact h2 { font-size: clamp(34px, 8vw, 48px); }
+  .contact .btn { background: var(--white); color: var(--red); }
+  .contact .btn:hover { background: var(--navy); color: var(--white); }
+
+  /* Simplified site footer, for context */
+  .site-foot { background: #0B1124; color: var(--mist); padding: 36px 0; font-size: 13px; }
+  .site-foot img { height: 50px; display: block; margin-bottom: 12px; }
+
+  /* Load-in */
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { opacity: 0; transform: translateY(14px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    .d1 { animation-delay: .05s } .d2 { animation-delay: .15s } .d3 { animation-delay: .25s } .d4 { animation-delay: .35s } .d5 { animation-delay: .45s }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+
+  @media (min-width: 760px) {
+    .site-nav .links { display: flex; }
+    .site-nav img { height: 52px; }
+    .hero { min-height: 640px; display: flex; align-items: center; }
+    .hero .wrap { width: 100%; padding-top: 88px; padding-bottom: 120px; }
+    .hero .copy { max-width: 600px; }
+    .hero-photo { left: auto; width: 60%; object-position: 55% 64%; }
+    .hero::before { background: linear-gradient(90deg, var(--navy) 0%, var(--navy) 40%, rgba(30,41,84,.75) 52%, rgba(30,41,84,0) 75%); }
+    .hero::after { clip-path: polygon(0 70%, 0 100%, 18% 100%); }
+    .stops { grid-template-columns: repeat(3, 1fr); }
+    .stop { padding: 28px 24px 24px; }
+    .prices { grid-template-columns: 1fr 1fr; }
+    .join { grid-template-columns: 1fr auto; }
+    .contact .wrap { grid-template-columns: 1fr auto; }
+    .sec { padding: 96px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="note">Mockup only (VS Code page + Canva hero). All Register and membership buttons link to the live Zeffy pages. Yellow dashed boxes are placeholders.</div>
+
+<!-- Existing site header (simplified) -->
+<div class="site-top"><div class="wrap">501(c)(3) Nonprofit Organization · EIN 81-5160708</div></div>
+<div class="site-nav"><div class="wrap">
+  <img src="USAIceClimbing_FullColor.svg" alt="USA Ice Climbing">
+  <nav class="links" aria-label="Site"><span>Team</span><span>Get Started</span><span>Events</span><span>Results</span><span>News</span><span>About</span><span>Contact</span></nav>
+  <a class="donate" href="#">Donate</a>
+</div></div>
+
+<main>
+  <!-- 1. HERO -->
+  <section class="hero" aria-labelledby="title">
+    <img class="hero-photo" src="hero-drytooling.jpg" alt="A U.S. athlete in a USA team kit drytooling across a steep overhanging competition wall">
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow rise d1">2027 National Competition Series</p>
+        <h1 id="title" class="display rise d2">
+          <span class="usaic">USAIC</span>
+          North American<br><span class="hl">Drytooling Cup Series</span>
+        </h1>
+        <p class="tag rise d3">One national series. Three stops. Compete across North America for the Cup.</p>
+        <a class="btn btn-red rise d4" href="#stops">See the stops <span class="arrow" aria-hidden="true">↓</span></a>
+        <div class="stops-strip rise d5" aria-hidden="true">
+          <span><b>01</b> Longmont, CO · Jan 9</span>
+          <span><b>02</b> Halfmoon, NY · Feb 6</span>
+          <span><b>03</b> Millcreek, UT · Mar 13</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SERIES CALENDAR -->
+  <section id="stops" class="sec" aria-labelledby="stops-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The Series</p>
+        <h2 id="stops-h" class="display">Three stops. One Cup.</h2>
+      </div>
+      <ol class="stops" role="list">
+        <li class="stop">
+          <span class="num" aria-hidden="true">01</span>
+          <span class="label">Stop 01</span>
+          <p class="date"><small>Saturday</small>January 9, 2027</p>
+          <div><p class="venue">Longmont Climbing Collective</p><p class="city">Longmont, CO</p></div>
+          <a class="btn btn-red" href="https://www.zeffy.com/en-US/ticketing/usaic-north-american-drytooling-cup-longmont" target="_blank" rel="noopener noreferrer">Register <span class="arrow" aria-hidden="true">↗</span><span class="sr-only" style="position:absolute;left:-9999px">for Stop 01 (opens Zeffy in a new tab)</span></a>
+        </li>
+        <li class="stop">
+          <span class="num" aria-hidden="true">02</span>
+          <span class="label">Stop 02</span>
+          <p class="date"><small>Saturday</small>February 6, 2027</p>
+          <div><p class="venue">The Edge</p><p class="city">Halfmoon, NY</p></div>
+          <a class="btn btn-red" href="https://www.zeffy.com/en-US/ticketing/2-usaic-north-american-drytooling-cup-halfmoon-ny" target="_blank" rel="noopener noreferrer">Register <span class="arrow" aria-hidden="true">↗</span><span class="sr-only" style="position:absolute;left:-9999px">for Stop 02 (opens Zeffy in a new tab)</span></a>
+        </li>
+        <li class="stop final">
+          <span class="flag">Series Final</span>
+          <span class="num" aria-hidden="true">03</span>
+          <span class="label">Stop 03</span>
+          <p class="date"><small>Saturday</small>March 13, 2027</p>
+          <div><p class="venue">Millcreek Common</p><p class="city">Millcreek, UT</p></div>
+          <a class="btn btn-red" href="https://www.zeffy.com/en-US/ticketing/3-usaic-north-american-drytooling-cup-millcreek-ut" target="_blank" rel="noopener noreferrer">Register <span class="arrow" aria-hidden="true">↗</span><span class="sr-only" style="position:absolute;left:-9999px">for Stop 03 (opens Zeffy in a new tab)</span></a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. REGISTRATION & PRICING -->
+  <section class="sec pricing" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Registration</p>
+        <h2 id="price-h" class="display">Entry per event</h2>
+      </div>
+      <div class="prices">
+        <div class="price member">
+          <p class="who">USAIC Members</p>
+          <p class="amt"><sup>$</sup>64</p>
+          <p class="per">per event</p>
+          <span class="save">Members save $25 per event</span>
+        </div>
+        <div class="price">
+          <p class="who">Non-members</p>
+          <p class="amt"><sup>$</sup>89</p>
+          <p class="per">per event</p>
+        </div>
+      </div>
+      <p class="late">Registration is open through the day of each event.</p>
+      <div class="join">
+        <div>
+          <h3>Not a member yet?</h3>
+          <p>Join USA Ice Climbing and save $25 on every stop.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://www.zeffy.com/en-US/ticketing/2026-2027-usa-ice-climbing-membership" target="_blank" rel="noopener noreferrer">Become a member <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+          </div>
+  </section>
+
+  <!-- 4. ABOUT -->
+  <section class="sec about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">About the Series</p>
+        <h2 id="about-h" class="display">One national series</h2>
+      </div>
+      <p>The USAIC North American Drytooling Cup Series brings three competitions together as one 2027 national series. It starts in Longmont, Colorado on January 9, stops in Halfmoon, New York on February 6, and finishes with the Series Final in Millcreek, Utah on March 13.</p>
+      <dl class="unknowns">
+        <div><dt>Categories</dt><dd><span class="ph">[PLACEHOLDER: categories]</span></dd></div>
+        <div><dt>Schedule</dt><dd><span class="ph">[PLACEHOLDER: day-of schedule]</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 5. CONTACT -->
+  <section class="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h" class="display">Questions about the series?</h2>
+      <a class="btn" href="mailto:info@usaiceclimbing.org">Email info@usaiceclimbing.org <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<!-- Existing site footer (simplified) -->
+<footer class="site-foot"><div class="wrap">
+  <img src="USAIceClimbing_FullColor_Reverse.svg" alt="USA Ice Climbing">
+  The site's existing footer (links, social icons, © USA Ice Climbing) appears here.
+</div></footer>
+
+</body>
+</html>

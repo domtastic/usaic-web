@@ -1,0 +1,152 @@
+/* Drytooling Cup Series page. Ported from the approved mockup in
+   design/drytooling-cup-2027/index-blend.html. Brand colors are scoped to
+   this page; fonts come from next/font in page.tsx. */
+
+.page {
+  --navy: #1E2954;
+  --red: #C1183E;
+  --red-dark: #A0122F;
+  --white: #FFFFFF;
+  --mist: #B4BCD6;
+  --paper: #F4F6FB;
+  --line: #DDE2EF;
+  --muted: #4A5578;
+  /* Brand font is Komo A. Swap it in here (and drop Barlow Condensed in
+     page.tsx) once a web font license/file is available. */
+  --display: var(--font-cup-display), 'Barlow Condensed', sans-serif;
+  --body: var(--font-cup-body), 'Inter', sans-serif;
+
+  font-family: var(--body);
+  color: var(--navy);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--navy);
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.display { font-family: var(--display); text-transform: uppercase; font-weight: 800; letter-spacing: .01em; line-height: .92; }
+.eyebrow { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .18em; font-size: 15px; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; font-family: var(--display); font-weight: 700; font-size: 19px; text-transform: uppercase; letter-spacing: .06em; text-decoration: none; border-radius: 3px; border: 0; cursor: pointer; transition: background .15s, color .15s, transform .15s; }
+.btnRed { background: var(--red); color: var(--white); }
+.btnRed:hover { background: var(--red-dark); transform: translateY(-1px); }
+.btnGhost { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); }
+.btnGhost:hover { background: var(--navy); color: var(--white); }
+.btn:disabled { background: #E6E9F2; color: #5C6687; cursor: not-allowed; transform: none; }
+.arrow { font-size: 1.1em; line-height: 1; }
+
+/* Placeholder marker for TBD content */
+.ph { display: inline-block; font-family: ui-monospace, Menlo, monospace; font-size: .82em; font-weight: 600; background: #FFF1B8; color: #5B4500; border: 1.5px dashed #C9A100; padding: 1px 7px; border-radius: 3px; }
+
+/* HERO: text left on navy, photo right fading into navy.
+   Mobile: photo full-bleed behind a navy wash. */
+.hero { position: relative; background: var(--navy); color: var(--white); overflow: hidden; isolation: isolate; }
+.heroPhoto { position: absolute; inset: 0; z-index: -3; }
+.heroPhoto img { object-fit: cover; object-position: 60% 72%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(30,41,84,.55) 0%, rgba(30,41,84,.88) 45%, var(--navy) 80%); }
+/* Red wedge echoes the split in the USAIC badge */
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--red); clip-path: polygon(0 82%, 0 100%, 26% 100%); }
+.hero .wrap { padding-top: 56px; padding-bottom: 96px; }
+.hero .eyebrow { color: var(--mist); display: flex; align-items: center; gap: 12px; }
+.hero .eyebrow::before { content: ""; width: 34px; height: 3px; background: var(--red); }
+.title { font-size: clamp(48px, 12vw, 104px); margin: 16px 0 24px; }
+.usaic { display: block; font-size: .36em; letter-spacing: .14em; color: var(--mist); margin-bottom: .25em; }
+.hl { display: inline; background: var(--red); color: var(--white); padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.08; }
+.tag { font-size: clamp(18px, 4.6vw, 22px); max-width: 34ch; color: #E3E7F3; margin-bottom: 34px; }
+.stopsStrip { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 40px; font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 15px; color: var(--mist); }
+.stopsStrip b { color: var(--white); font-weight: 800; }
+
+/* Section heads */
+.sec { padding: 72px 0; scroll-margin-top: 140px; }
+.secHead { margin-bottom: 36px; }
+.secHead .eyebrow { color: var(--red); }
+.secHead h2 { font-size: clamp(40px, 10vw, 64px); margin-top: 8px; }
+
+/* Stop cards */
+.stops { display: grid; gap: 18px; list-style: none; padding: 0; }
+.stop { position: relative; background: var(--white); border: 1px solid var(--line); border-left: 6px solid var(--navy); padding: 24px 22px 22px; display: grid; gap: 16px; }
+.num { font-family: var(--display); font-weight: 800; font-size: 84px; line-height: .8; color: var(--navy); opacity: .1; position: absolute; right: 16px; top: 14px; }
+.label { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .16em; font-size: 15px; color: var(--muted); }
+.date { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 34px; line-height: 1; }
+.date small { display: block; font-size: 17px; letter-spacing: .12em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+.venue { font-weight: 600; font-size: 17px; }
+.city { color: var(--muted); font-size: 15px; }
+.stop .btn { width: 100%; }
+.final { background: var(--navy); color: var(--white); border-color: var(--navy); border-left-color: var(--red); }
+.final .num { color: var(--white); opacity: .12; top: 48px; }
+.final .label, .final .city, .final .date small { color: var(--mist); }
+.flag { position: absolute; top: -1px; right: -1px; background: var(--red); color: var(--white); font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .14em; font-size: 14px; padding: 7px 12px; }
+.final .btn:disabled { background: rgba(255,255,255,.1); color: var(--mist); }
+
+/* Pricing */
+.pricing { background: var(--paper); }
+.prices { display: grid; gap: 16px; }
+.price { background: var(--white); border: 1px solid var(--line); padding: 26px 24px; }
+.who { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 16px; color: var(--muted); }
+.amt { font-family: var(--display); font-weight: 800; font-size: 76px; line-height: 1; margin: 6px 0 2px; }
+.amt sup { font-size: .45em; vertical-align: .9em; margin-right: 2px; top: 0; }
+.per { color: var(--muted); font-size: 15px; }
+.member { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.member .who, .member .per { color: var(--mist); }
+.save { display: inline-block; margin-top: 16px; background: var(--red); color: var(--white); font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: 16px; padding: 6px 12px; }
+.join { margin-top: 28px; display: grid; gap: 16px; align-items: center; background: var(--white); border: 2px solid var(--navy); padding: 24px; }
+.join h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1; }
+.join p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+/* About */
+.about p { font-size: 18px; max-width: 62ch; color: #2B3560; }
+.details { margin-top: 28px; display: grid; gap: 10px; }
+.details div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 10px; }
+.details dt { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; color: var(--muted); }
+
+/* Contact strip */
+.contact { background: var(--red); color: var(--white); padding: 44px 0; }
+.contact .wrap { display: grid; gap: 18px; align-items: center; }
+.contact h2 { font-size: clamp(34px, 8vw, 48px); }
+.contact .btn { background: var(--white); color: var(--red); }
+.contact .btn:hover { background: var(--navy); color: var(--white); }
+
+/* Load-in */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .15s; } .d3 { animation-delay: .25s; } .d4 { animation-delay: .35s; } .d5 { animation-delay: .45s; }
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* Small phones: keep the eyebrow and section titles from orphaning a word */
+@media (max-width: 400px) {
+  .eyebrow { font-size: 13px; letter-spacing: .14em; }
+  .secHead h2 { font-size: 36px; }
+  .date { font-size: 30px; }
+  .num { font-size: 68px; }
+}
+
+@media (min-width: 760px) {
+  .prices { grid-template-columns: 1fr 1fr; }
+  .join { grid-template-columns: 1fr auto; }
+  .contact .wrap { grid-template-columns: 1fr auto; }
+  .sec { padding: 96px 0; }
+}
+
+/* Side-by-side hero and three-across cards need real width: below 1024px the
+   hero text ran over the bright part of the photo and the card dates wrapped
+   into the stop numbers. */
+@media (min-width: 1024px) {
+  .hero { min-height: 640px; display: flex; align-items: center; }
+  .hero .wrap { width: 100%; padding-top: 88px; padding-bottom: 120px; }
+  .copy { max-width: 600px; }
+  .heroPhoto { left: auto; width: 60%; }
+  .heroPhoto img { object-position: 55% 64%; }
+  .hero::before { background: linear-gradient(90deg, var(--navy) 0%, var(--navy) 40%, rgba(30,41,84,.75) 52%, rgba(30,41,84,0) 75%); }
+  .hero::after { clip-path: polygon(0 70%, 0 100%, 18% 100%); }
+  .stops { grid-template-columns: repeat(3, 1fr); }
+  .stop { padding: 28px 24px 24px; }
+  .date { font-size: clamp(28px, 2.4vw, 34px); }
+}
