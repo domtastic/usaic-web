@@ -120,7 +120,25 @@
 }
 @keyframes rise { to { opacity: 1; transform: none; } }
 
+/* Small phones: keep the eyebrow and section titles from orphaning a word */
+@media (max-width: 400px) {
+  .eyebrow { font-size: 13px; letter-spacing: .14em; }
+  .secHead h2 { font-size: 36px; }
+  .date { font-size: 30px; }
+  .num { font-size: 68px; }
+}
+
 @media (min-width: 760px) {
+  .prices { grid-template-columns: 1fr 1fr; }
+  .join { grid-template-columns: 1fr auto; }
+  .contact .wrap { grid-template-columns: 1fr auto; }
+  .sec { padding: 96px 0; }
+}
+
+/* Side-by-side hero and three-across cards need real width: below 1024px the
+   hero text ran over the bright part of the photo and the card dates wrapped
+   into the stop numbers. */
+@media (min-width: 1024px) {
   .hero { min-height: 640px; display: flex; align-items: center; }
   .hero .wrap { width: 100%; padding-top: 88px; padding-bottom: 120px; }
   .copy { max-width: 600px; }
@@ -130,8 +148,5 @@
   .hero::after { clip-path: polygon(0 70%, 0 100%, 18% 100%); }
   .stops { grid-template-columns: repeat(3, 1fr); }
   .stop { padding: 28px 24px 24px; }
-  .prices { grid-template-columns: 1fr 1fr; }
-  .join { grid-template-columns: 1fr auto; }
-  .contact .wrap { grid-template-columns: 1fr auto; }
-  .sec { padding: 96px 0; }
+  .date { font-size: clamp(28px, 2.4vw, 34px); }
 }

@@ -66,7 +66,7 @@ export default function DrytoolingCupPage() {
             alt="A U.S. athlete in a USA team kit drytooling across a steep overhanging competition wall"
             fill
             priority
-            sizes="(min-width: 760px) 60vw, 100vw"
+            sizes="(min-width: 1024px) 60vw, 100vw"
             quality={80}
           />
         </div>
