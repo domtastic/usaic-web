@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       // Youth duplicates merged into one profile per athlete
       { source: '/team/wilson-whitley-youth', destination: '/team/wilson-whitley', permanent: true },
       { source: '/team/zoe-schiffer-youth', destination: '/team/zoe-schiffer', permanent: true },
+      // Short link for posters/QR codes. Temporary so it can point at next season's page later
+      { source: '/cup', destination: '/events/drytooling-cup-2027', permanent: false },
     ]
   },
   async headers() {

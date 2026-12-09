@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/team/disciplines',
     '/team/resources',
     '/events',
+    '/events/drytooling-cup-2027',
     '/results',
     '/news',
     '/about',
