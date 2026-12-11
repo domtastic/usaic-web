@@ -22,6 +22,7 @@ export const SERIES = {
   about: [
     `The USAIC North American Drytooling Cup Series is open to everyone. Whether it's your first competition or you're an experienced competitor, you don't need to be on a team to enter. You don't need to be a member either, though USAIC members save $${MEMBER_SAVINGS} at every stop.`,
     'Three competitions make up one series. It starts at Longmont Climbing Collective in Longmont, Colorado on January 9, stops at The Edge in Halfmoon, New York on February 6, and finishes with the Series Final at Millcreek Common in Millcreek, Utah on March 13. Come for one stop or compete in all three.',
+    'Series scores will use UIAA scoring.',
   ],
 
   membershipUrl: 'https://www.zeffy.com/en-US/ticketing/2026-2027-usa-ice-climbing-membership',
@@ -60,14 +61,5 @@ export const SERIES = {
       final: true, // shows the "Series Final" tag
       zeffyUrl: 'https://www.zeffy.com/en-US/ticketing/3-usaic-north-american-drytooling-cup-millcreek-ut',
     },
-  ],
-
-  // Still TBD. While `placeholder` is true, each shows as a visible yellow
-  // [PLACEHOLDER] box. Once it's decided, put the real text in `value` and set
-  // `placeholder: false` to show it as normal copy.
-  details: [
-    { label: 'Categories', value: 'Categories', placeholder: true },
-    { label: 'Schedule', value: 'Day-of schedule', placeholder: true },
-    { label: 'Scoring', value: 'UIAA scoring', placeholder: false },
   ],
 }
