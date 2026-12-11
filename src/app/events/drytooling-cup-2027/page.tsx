@@ -101,8 +101,7 @@ export default function DrytoolingCupPage() {
           </div>
           <ol className={s.stops}>
             {SERIES.stops.map((stop) => (
-              <li key={stop.number} className={`${s.stop} ${stop.final ? s.final : ''}`}>
-                {stop.final && <span className={s.flag}>Series Final</span>}
+              <li key={stop.number} className={s.stop}>
                 <span className={s.num} aria-hidden="true">
                   {stop.number}
                 </span>

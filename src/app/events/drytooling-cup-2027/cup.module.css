@@ -77,11 +77,6 @@
 .venue { font-weight: 600; font-size: 17px; }
 .city { color: var(--muted); font-size: 15px; }
 .stop .btn { width: 100%; }
-.final { background: var(--navy); color: var(--white); border-color: var(--navy); border-left-color: var(--red); }
-.final .num { color: var(--white); opacity: .12; top: 48px; }
-.final .label, .final .city, .final .date small { color: var(--mist); }
-.flag { position: absolute; top: -1px; right: -1px; background: var(--red); color: var(--white); font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .14em; font-size: 14px; padding: 7px 12px; }
-.final .btn:disabled { background: rgba(255,255,255,.1); color: var(--mist); }
 
 /* Pricing */
 /* Light-gray band; keeps sections alternating between white and gray */
