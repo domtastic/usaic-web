@@ -114,7 +114,7 @@ export default function DrytoolingCupPage() {
                   <p className={s.venue}>{stop.venue}</p>
                   <p className={s.city}>{stop.city}</p>
                 </div>
-                {stop.zeffyUrl ? (
+                {stop.registrationOpen && stop.zeffyUrl ? (
                   <a
                     href={stop.zeffyUrl}
                     target="_blank"

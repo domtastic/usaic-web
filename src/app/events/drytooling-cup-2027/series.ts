@@ -32,7 +32,8 @@ export const SERIES = {
   contactPath: '/contact',
 
   // Each stop's Register button opens its Zeffy page in a new tab.
-  // Leave zeffyUrl empty ('') to show a disabled "Registration opens soon" button.
+  // registrationOpen: false (or an empty zeffyUrl) shows a disabled
+  // "Registration opens soon" button instead; flip it to true to reopen.
   stops: [
     {
       number: '01',
@@ -41,6 +42,7 @@ export const SERIES = {
       shortDate: 'Jan 9',
       venue: 'Longmont Climbing Collective',
       city: 'Longmont, CO',
+      registrationOpen: true,
       zeffyUrl: 'https://www.zeffy.com/en-US/ticketing/usaic-north-american-drytooling-cup-longmont',
     },
     {
@@ -50,6 +52,7 @@ export const SERIES = {
       shortDate: 'Feb 6',
       venue: 'The Edge',
       city: 'Halfmoon, NY',
+      registrationOpen: false,
       zeffyUrl: 'https://www.zeffy.com/en-US/ticketing/2-usaic-north-american-drytooling-cup-halfmoon-ny',
     },
     {
@@ -59,6 +62,7 @@ export const SERIES = {
       shortDate: 'Mar 13',
       venue: 'Millcreek Common',
       city: 'Millcreek, UT',
+      registrationOpen: false,
       zeffyUrl: 'https://www.zeffy.com/en-US/ticketing/3-usaic-north-american-drytooling-cup-millcreek-ut',
     },
   ],
