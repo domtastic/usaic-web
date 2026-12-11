@@ -42,8 +42,6 @@
 .btn:disabled { background: #E6E9F2; color: #5C6687; cursor: not-allowed; transform: none; }
 .arrow { font-size: 1.1em; line-height: 1; }
 
-/* Placeholder marker for TBD content */
-.ph { display: inline-block; font-family: ui-monospace, Menlo, monospace; font-size: .82em; font-weight: 600; background: #FFF1B8; color: #5B4500; border: 1.5px dashed #C9A100; padding: 1px 7px; border-radius: 3px; }
 
 /* HERO: text left on navy, photo right fading into navy.
    Mobile: photo full-bleed behind a navy wash. */
@@ -86,7 +84,8 @@
 .final .btn:disabled { background: rgba(255,255,255,.1); color: var(--mist); }
 
 /* Pricing */
-.pricing { background: var(--paper); }
+/* Light-gray band; keeps sections alternating between white and gray */
+.tinted { background: var(--paper); }
 .prices { display: grid; gap: 16px; }
 .price { background: var(--white); border: 1px solid var(--line); padding: 26px 24px; }
 .who { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 16px; color: var(--muted); }
@@ -96,15 +95,15 @@
 .member { background: var(--navy); color: var(--white); border-color: var(--navy); }
 .member .who, .member .per { color: var(--mist); }
 .save { display: inline-block; margin-top: 16px; background: var(--red); color: var(--white); font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: 16px; padding: 6px 12px; }
+.lateNote { margin-top: 18px; border-left: 3px solid var(--red); padding: 4px 0 4px 14px; color: var(--muted); font-size: 15px; }
+.lateNote strong { color: var(--navy); font-weight: 600; }
 .join { margin-top: 28px; display: grid; gap: 16px; align-items: center; background: var(--white); border: 2px solid var(--navy); padding: 24px; }
 .join h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1; }
 .join p { color: var(--muted); font-size: 15px; margin-top: 6px; }
 
 /* About */
 .about p { font-size: 18px; max-width: 62ch; color: #2B3560; }
-.details { margin-top: 28px; display: grid; gap: 10px; }
-.details div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 10px; }
-.details dt { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; color: var(--muted); }
+.about p + p { margin-top: 16px; }
 
 /* Contact strip */
 .contact { background: var(--red); color: var(--white); padding: 44px 0; }

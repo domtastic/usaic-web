@@ -51,10 +51,6 @@ export const metadata: Metadata = {
   },
 }
 
-function Placeholder({ children }: { children: React.ReactNode }) {
-  return <span className={s.ph}>[PLACEHOLDER: {children}]</span>
-}
-
 export default function DrytoolingCupPage() {
   return (
     <div className={`${s.page} ${display.variable} ${body.variable}`}>
@@ -142,8 +138,23 @@ export default function DrytoolingCupPage() {
         </div>
       </section>
 
-      {/* 3. Registration & pricing */}
-      <section className={`${s.sec} ${s.pricing}`} aria-labelledby="price-h">
+      {/* 3. About */}
+      <section className={`${s.sec} ${s.about} ${s.tinted}`} aria-labelledby="about-h">
+        <div className={s.wrap}>
+          <div className={s.secHead}>
+            <p className={s.eyebrow}>About the Series</p>
+            <h2 id="about-h" className={s.display}>
+              {SERIES.aboutHeading}
+            </h2>
+          </div>
+          {SERIES.about.map((paragraph) => (
+            <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. Registration & pricing */}
+      <section className={s.sec} aria-labelledby="price-h">
         <div className={s.wrap}>
           <div className={s.secHead}>
             <p className={s.eyebrow}>Registration</p>
@@ -170,6 +181,11 @@ export default function DrytoolingCupPage() {
               <p className={s.per}>per event</p>
             </div>
           </div>
+          {SERIES.lateFee > 0 && (
+            <p className={s.lateNote}>
+              <strong>${SERIES.lateFee} late fee</strong> {SERIES.lateFeeNote}
+            </p>
+          )}
           <div className={s.join}>
             <div>
               <h3>Not a member yet?</h3>
@@ -185,29 +201,6 @@ export default function DrytoolingCupPage() {
               <span className={s.srOnly}>(opens in a new tab)</span>
             </a>
           </div>
-        </div>
-      </section>
-
-      {/* 4. About */}
-      <section className={`${s.sec} ${s.about}`} aria-labelledby="about-h">
-        <div className={s.wrap}>
-          <div className={s.secHead}>
-            <p className={s.eyebrow}>About the Series</p>
-            <h2 id="about-h" className={s.display}>
-              One national series
-            </h2>
-          </div>
-          <p>{SERIES.about}</p>
-          <dl className={s.details}>
-            {SERIES.details.map((detail) => (
-              <div key={detail.label}>
-                <dt>{detail.label}</dt>
-                <dd>
-                  {detail.placeholder ? <Placeholder>{detail.value}</Placeholder> : detail.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
