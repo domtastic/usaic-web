@@ -181,6 +181,11 @@ export default function DrytoolingCupPage() {
               <p className={s.per}>per event</p>
             </div>
           </div>
+          {SERIES.lateFee > 0 && (
+            <p className={s.lateNote}>
+              <strong>${SERIES.lateFee} late fee</strong> {SERIES.lateFeeNote}
+            </p>
+          )}
           <div className={s.join}>
             <div>
               <h3>Not a member yet?</h3>

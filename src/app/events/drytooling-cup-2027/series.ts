@@ -17,6 +17,9 @@ export const SERIES = {
 
   memberPrice: MEMBER_PRICE,
   nonMemberPrice: NON_MEMBER_PRICE,
+  // Shown under the price cards. Set lateFee to 0 to hide the note.
+  lateFee: 25,
+  lateFeeNote: 'applies to registrations made during the week of each event.',
 
   aboutHeading: 'Open to every climber',
   about: [
