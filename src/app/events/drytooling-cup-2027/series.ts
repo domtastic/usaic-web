@@ -4,18 +4,25 @@
 // handles layout.
 // ============================================================================
 
+// Pricing is pending board approval. Change these two numbers and every
+// "save $X" mention on the page (pricing card, membership box, About) updates.
+const MEMBER_PRICE = 64
+const NON_MEMBER_PRICE = 89
+export const MEMBER_SAVINGS = NON_MEMBER_PRICE - MEMBER_PRICE
+
 export const SERIES = {
   title: 'USAIC North American Drytooling Cup Series',
   subtitle: '2027 National Competition Series',
   tagline: 'One national series. Three stops. Compete across North America for the Cup.',
 
-  // Pricing is pending board approval. Change the two numbers below and the
-  // "Members save $X" message updates on its own.
-  memberPrice: 64,
-  nonMemberPrice: 89,
+  memberPrice: MEMBER_PRICE,
+  nonMemberPrice: NON_MEMBER_PRICE,
 
-  about:
-    'The USAIC North American Drytooling Cup Series brings three competitions together as one 2027 national series. It starts in Longmont, Colorado on January 9, stops in Halfmoon, New York on February 6, and finishes with the Series Final in Millcreek, Utah on March 13.',
+  aboutHeading: 'Open to every climber',
+  about: [
+    `The USAIC North American Drytooling Cup Series is open to everyone. Whether it's your first competition or you're an experienced competitor, you don't need to be on a team to enter. You don't need to be a member either, though USAIC members save $${MEMBER_SAVINGS} at every stop.`,
+    'Three competitions make up one series. It starts at Longmont Climbing Collective in Longmont, Colorado on January 9, stops at The Edge in Halfmoon, New York on February 6, and finishes with the Series Final at Millcreek Common in Millcreek, Utah on March 13. Come for one stop or compete in all three.',
+  ],
 
   membershipUrl: 'https://www.zeffy.com/en-US/ticketing/2026-2027-usa-ice-climbing-membership',
   contactPath: '/contact',
@@ -61,9 +68,6 @@ export const SERIES = {
   details: [
     { label: 'Categories', value: 'Categories', placeholder: true },
     { label: 'Schedule', value: 'Day-of schedule', placeholder: true },
-    // Likely UIAA scoring, pending board confirmation
-    { label: 'Scoring', value: 'Series scoring', placeholder: true },
+    { label: 'Scoring', value: 'UIAA scoring', placeholder: false },
   ],
 }
-
-export const MEMBER_SAVINGS = SERIES.nonMemberPrice - SERIES.memberPrice

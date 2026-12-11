@@ -194,10 +194,12 @@ export default function DrytoolingCupPage() {
           <div className={s.secHead}>
             <p className={s.eyebrow}>About the Series</p>
             <h2 id="about-h" className={s.display}>
-              One national series
+              {SERIES.aboutHeading}
             </h2>
           </div>
-          <p>{SERIES.about}</p>
+          {SERIES.about.map((paragraph) => (
+            <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+          ))}
           <dl className={s.details}>
             {SERIES.details.map((detail) => (
               <div key={detail.label}>
