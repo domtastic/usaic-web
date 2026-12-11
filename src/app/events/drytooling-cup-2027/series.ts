@@ -24,15 +24,16 @@ export const SERIES = {
   aboutHeading: 'Open to every climber',
   about: [
     `The USAIC North American Drytooling Cup Series is open to everyone. Whether it's your first competition or you're an experienced competitor, you don't need to be on a team to enter. You don't need to be a member either, though USAIC members save $${MEMBER_SAVINGS} at every stop.`,
-    'Three competitions make up one series. It starts at Longmont Climbing Collective in Longmont, Colorado on January 9, stops at The Edge in Halfmoon, New York on February 6, and finishes with the Series Final at Millcreek Common in Millcreek, Utah on March 13. Come for one stop or compete in all three.',
-    'Series scores will use UIAA scoring.',
+    'Three competitions make up one series. It starts at Longmont Climbing Collective in Longmont, Colorado on January 9, stops at The Edge in Halfmoon, New York on February 6, and finishes at Millcreek Common in Millcreek, Utah on March 13. Come for one stop or compete in all three.',
+    'Series scores will use UIAA scoring. All three stops count equally, and the series winner will be determined by combined rankings across all three events.',
   ],
 
   membershipUrl: 'https://www.zeffy.com/en-US/ticketing/2026-2027-usa-ice-climbing-membership',
   contactPath: '/contact',
 
   // Each stop's Register button opens its Zeffy page in a new tab.
-  // Leave zeffyUrl empty ('') to show a disabled "Registration opens soon" button.
+  // registrationOpen: false (or an empty zeffyUrl) shows a disabled
+  // "Registration opens soon" button instead; flip it to true to reopen.
   stops: [
     {
       number: '01',
@@ -41,7 +42,7 @@ export const SERIES = {
       shortDate: 'Jan 9',
       venue: 'Longmont Climbing Collective',
       city: 'Longmont, CO',
-      final: false,
+      registrationOpen: true,
       zeffyUrl: 'https://www.zeffy.com/en-US/ticketing/usaic-north-american-drytooling-cup-longmont',
     },
     {
@@ -51,7 +52,7 @@ export const SERIES = {
       shortDate: 'Feb 6',
       venue: 'The Edge',
       city: 'Halfmoon, NY',
-      final: false,
+      registrationOpen: false,
       zeffyUrl: 'https://www.zeffy.com/en-US/ticketing/2-usaic-north-american-drytooling-cup-halfmoon-ny',
     },
     {
@@ -61,7 +62,7 @@ export const SERIES = {
       shortDate: 'Mar 13',
       venue: 'Millcreek Common',
       city: 'Millcreek, UT',
-      final: true, // shows the "Series Final" tag
+      registrationOpen: false,
       zeffyUrl: 'https://www.zeffy.com/en-US/ticketing/3-usaic-north-american-drytooling-cup-millcreek-ut',
     },
   ],

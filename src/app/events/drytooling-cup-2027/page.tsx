@@ -101,8 +101,7 @@ export default function DrytoolingCupPage() {
           </div>
           <ol className={s.stops}>
             {SERIES.stops.map((stop) => (
-              <li key={stop.number} className={`${s.stop} ${stop.final ? s.final : ''}`}>
-                {stop.final && <span className={s.flag}>Series Final</span>}
+              <li key={stop.number} className={s.stop}>
                 <span className={s.num} aria-hidden="true">
                   {stop.number}
                 </span>
@@ -115,7 +114,7 @@ export default function DrytoolingCupPage() {
                   <p className={s.venue}>{stop.venue}</p>
                   <p className={s.city}>{stop.city}</p>
                 </div>
-                {stop.zeffyUrl ? (
+                {stop.registrationOpen && stop.zeffyUrl ? (
                   <a
                     href={stop.zeffyUrl}
                     target="_blank"
