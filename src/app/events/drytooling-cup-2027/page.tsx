@@ -131,6 +131,19 @@ export default function DrytoolingCupPage() {
                     Registration opens soon
                   </button>
                 )}
+                {stop.spectatorUrl && (
+                  <a
+                    href={stop.spectatorUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${s.btn} ${s.btnGhost}`}
+                  >
+                    Spectator tickets <span className={s.arrow} aria-hidden="true">↗</span>
+                    <span className={s.srOnly}>
+                      for Stop {stop.number}, {stop.city} (opens in a new tab)
+                    </span>
+                  </a>
+                )}
               </li>
             ))}
           </ol>

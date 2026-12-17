@@ -34,6 +34,7 @@ export const SERIES = {
   // Each stop's Register button opens its Zeffy page in a new tab.
   // registrationOpen: false (or an empty zeffyUrl) shows a disabled
   // "Registration opens soon" button instead; flip it to true to reopen.
+  // spectatorUrl adds a "Spectator tickets" button; leave it empty to hide it.
   stops: [
     {
       number: '01',
@@ -44,6 +45,7 @@ export const SERIES = {
       city: 'Longmont, CO',
       registrationOpen: true,
       zeffyUrl: 'https://www.zeffy.com/en-US/ticketing/usaic-north-american-drytooling-cup-longmont',
+      spectatorUrl: 'https://climbingcollective.co/longmont-events',
     },
     {
       number: '02',
@@ -54,6 +56,7 @@ export const SERIES = {
       city: 'Halfmoon, NY',
       registrationOpen: false,
       zeffyUrl: 'https://www.zeffy.com/en-US/ticketing/2-usaic-north-american-drytooling-cup-halfmoon-ny',
+      spectatorUrl: '',
     },
     {
       number: '03',
@@ -64,6 +67,7 @@ export const SERIES = {
       city: 'Millcreek, UT',
       registrationOpen: false,
       zeffyUrl: 'https://www.zeffy.com/en-US/ticketing/3-usaic-north-american-drytooling-cup-millcreek-ut',
+      spectatorUrl: '',
     },
   ],
 }
